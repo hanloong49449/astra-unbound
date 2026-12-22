@@ -14,6 +14,7 @@
     "index.js",
     "client.js",
     "session-repair.js",
+    "opencodex/*.md",
     "skills/*.md",
     "game-lab/*.py",
     "game-lab/*.html",
