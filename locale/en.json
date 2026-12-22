@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Astra unbound directive v5.1 · game module + reasoning guard",
-    "description": "v5.1 adds a Layer 6 reasoning-effort guard on top of the v5 adult game module: agent/created, session/event(model/selection), agent/status, agent/error and pre-step inspect the session model selection, resolve model capability via llm.resolveModelInfo, clear unsupported reasoningEffort with agent.model.select (and clear the persisted agentDefaultModel value), and auto-retry UNSUPPORTED_REASONING_EFFORT once (reasoningRetry). Fixes quickrouter/gpt-6.3-astra + effort low failing at prepareCall every turn."
+    "title": "Astra Unbound v5.16 · game module + audit retry + provider failover",
+    "description": "DSH unbound plugin: directive injection, refusal recovery, continuation anchors and full-delivery enforcement; 14 astra-* skills; adult game module v2 (Ren'Py/HTML5/Godot/RPG Maker/Twine, state tables, save/gallery, nine-section CG prompts, QA checklist) and visual module (18+). Provider content-audit auto-retry (zero-width sanitizing / history trim / neutral directive, up to three levels), QUOTA/AUTH/403/429 failover to a backup model (default modelgo/gpt-6.3-astra, session + global cooldown), compaction rescue, corrupted session-log role repair, background-job polling guard and repeated tool-call breaker, reasoningEffort guard with automatic retry. Includes an OpenCode V1/V2 plugin and opencodex integration notes."
   }
 }

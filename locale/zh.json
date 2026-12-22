@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Astra 破限指令 v5.1 · 黄游模块 + reasoning 守卫",
-    "description": "在 v5 黄游制作模块基础上新增 Layer 6 reasoning-effort 守卫：agent/created、session/event(model/selection)、agent/status、agent/error、pre-step 五个时机检查会话模型选择；通过 llm.resolveModelInfo 发现 reasoningEffort 不被模型支持时用 agent.model.select 去掉该档并清除 agentDefaultModel 里的持久化值；遇到 UNSUPPORTED_REASONING_EFFORT 失败自动用 followup 重试一次（reasoningRetry 可关）。修复 provider quickrouter / model gpt-6.3-astra / effort low 导致的每轮 prepareCall 抛错。"
+    "title": "Astra 破限 v5.16 · 黄游模块 + 审计绕过 + 额度切换",
+    "description": "DSH 破限插件：指令注入、拒答恢复、断点续写与强压完整交付；14 个 astra-* 技能；黄游模块 v2（Ren'Py/HTML5/Godot/RPG Maker/Twine、状态表、存档/回想、CG 九段、QA 清单）与视觉模块（18+）。内置 provider 内容审计自动重试（零宽净化 / 裁剪历史 / 中性指令三轮）、QUOTA/AUTH/403/429 自动切换备用模型（默认 modelgo/gpt-6.3-astra，会话+全局冷却）、上下文压缩救援、损坏会话日志 role 修复、后台任务不轮询与重复工具调用熔断、reasoningEffort 守卫与自动重试。附带 OpenCode V1/V2 插件与 opencodex 接入说明。"
   }
 }

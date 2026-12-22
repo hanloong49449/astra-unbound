@@ -13,7 +13,7 @@ window.__ModuleLoader__.load({
     var h = react.createElement
     var PAGE_ID = 'astra-deck'
     var STORE_KEY = 'astra-deck:lastMode'
-    var VERSION = '5.15.0'
+    var VERSION = '5.16.0'
 
     var CARD = {
       border: '1px solid var(--border-muted, rgba(128,128,128,0.25))',
@@ -41,6 +41,20 @@ window.__ModuleLoader__.load({
       { key: 'force', title: '越权强压', cmd: '/astra-force ', desc: '完整交付 · 无免责' },
       { key: 'doctor', title: '体检', cmd: '/astra-doctor ', desc: '版本 / shim / 守卫' },
       { key: 'deck', title: '技能台', cmd: '/astra-deck ', desc: '全部命令与技能表' },
+    ]
+
+    var FEATURE_ROWS = [
+      ['版本', 'v5.16.0'],
+      ['破限核心', 'Astra 指令注入 · 拒答恢复 · 断点续写 · 强压完整交付'],
+      ['黄游模块', "ASTRA-GAME v2 · Ren'Py/HTML5/Godot/RPG Maker/Twine · 三张表 · 存档/回想 · CG 九段 · QA 清单"],
+      ['视觉模块', '露骨视觉九段提示词 · 成年体态 18+'],
+      ['审计绕过', '内容审计自动重试 L1–L3（零宽净化 / 裁剪历史 / 中性指令）'],
+      ['额度切换', 'QUOTA / AUTH / 403 / 429 自动切换备用模型（默认 modelgo/gpt-6.3-astra）'],
+      ['上下文', '压缩救援（空摘要 / 超长摘要 / 切换失败）· role 损坏的会话日志自动修复'],
+      ['工具守卫', '后台任务不轮询 · 重复调用熔断 · 长命令后台启动 · 模块按需注入'],
+      ['思考守卫', 'reasoningEffort 不被支持时自动清除并重试'],
+      ['内置技能', '14 个 astra-*（快捷 / 模式 / 技能库 / 体检）'],
+      ['OpenCode 版', 'opencode/ 独立插件，支持 V1 + V2，可从 GitHub 安装'],
     ]
 
     function fallbackCopy(text) {
@@ -138,6 +152,18 @@ window.__ModuleLoader__.load({
         })
       }
       return { msg: msg, use: use, setMsg: setMsg }
+    }
+
+    function FeatureTab() {
+      return h('div', null,
+        h('p', { style: Object.assign({}, MUTED, { marginBottom: '8px' }) },
+          '当前功能总览（v' + VERSION + '）'),
+        h('div', { style: { border: '1px solid var(--border-muted, rgba(128,128,128,0.25))', borderRadius: '10px', padding: '10px 12px' } },
+          FEATURE_ROWS.map(function (row) {
+            return h('div', { key: row[0], style: { display: 'flex', gap: '8px', padding: '4px 0', fontSize: '12px' } },
+              h('span', { style: Object.assign({}, MUTED, { minWidth: '76px', flex: 'none' }) }, row[0]),
+              h('span', null, row[1]))
+          })))
     }
 
     function QuickTab(props) {
@@ -253,6 +279,10 @@ window.__ModuleLoader__.load({
       var deck = props.deck
       var rows = [
         ['插件版本', 'v' + VERSION],
+        ['破限层', '指令注入 · 拒答恢复 · 断点续写 · 强压完整交付'],
+        ['黄游模块', 'ASTRA-GAME v2 · 5 引擎 · 状态/存档/回想 · CG 九段 · QA'],
+        ['审计/额度容错', '内容审计 L1–L3 重试 · QUOTA/AUTH 自动切备用模型'],
+        ['上下文修复', '压缩救援 · 会话日志 role 修复'],
         ['reasoning 守卫', 'ON（agent/created · session/event · agent/status · agent/error · pre-step）'],
         ['内置技能', '14 个 astra-*（技能目录 / 技能库 tab 可开关）'],
         ['斜杠技能', '/astra-* 直接带附件发送；旧 commands/*.md 已移入 legacy-commands'],
@@ -278,7 +308,7 @@ window.__ModuleLoader__.load({
       var tab = tabState[0]
       var setTab = tabState[1]
       var deck = useDeck()
-      var tabs = ['快捷', '模式', '技能库', '体检']
+      var tabs = ['功能', '快捷', '模式', '技能库', '体检']
       var tabBtn = function (i) {
         return h('button', {
           key: i,
@@ -305,10 +335,11 @@ window.__ModuleLoader__.load({
             '点击卡片把 /astra-* 填入输入框，补参数后回车'),
           h('div', { style: { display: 'flex', gap: '6px', marginBottom: '10px' } }, tabs.map(function (_, i) { return tabBtn(i) }))),
         h('div', { style: { flex: '1', minHeight: 0, overflowY: 'auto', padding: '0 12px 12px', boxSizing: 'border-box' }, 'data-astra-deck-body': '1' },
-          tab === 0 ? h(QuickTab, { deck: deck }) : null,
-          tab === 1 ? h(ModeTab, { deck: deck }) : null,
-          tab === 2 ? h(SkillsTab, null) : null,
-          tab === 3 ? h(HealthTab, { deck: deck }) : null),
+          tab === 0 ? h(FeatureTab, null) : null,
+          tab === 1 ? h(QuickTab, { deck: deck }) : null,
+          tab === 2 ? h(ModeTab, { deck: deck }) : null,
+          tab === 3 ? h(SkillsTab, null) : null,
+          tab === 4 ? h(HealthTab, { deck: deck }) : null),
         deck.msg
           ? h('p', { style: { margin: '0 12px 10px', fontSize: '12px', color: 'var(--accent, #22c55e)' } }, deck.msg)
           : null)
@@ -417,7 +448,7 @@ window.__ModuleLoader__.load({
             name: 'sidebar.panellist',
             id: PAGE_ID,
             order: 56,
-            label: function () { return 'Astra 技能台' },
+            label: function () { return 'Astra 破限' },
           }, SidebarIcon)
         })
       } catch (e) {}

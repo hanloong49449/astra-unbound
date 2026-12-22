@@ -408,3 +408,10 @@ node test-smoke.mjs          # 335 checks, ALL PASS
 - 全局路由冷却：QUOTA/AUTH 命中后把原 `provider/model` 标记为 down（≤10 分钟），其他会话也直接走备用路由，不再先撞一次 403。
 - 配置：`failoverEnabled`（默认 true）、`failoverRoutes`（数组，支持 `"provider/model"` 或 `{provider,model}`）、`failoverSessionMs`（默认 1800000）。
 - 测试：`node test-smoke.mjs` → `ALL PASS (417 checks)`。
+
+## v5.16.0 · 侧边栏插件功能总览同步
+
+- 侧边栏入口标签改为「Astra 破限」，面板新增 **功能** 页签（默认首屏），列出当前全部能力：破限核心、黄游模块 v2、视觉模块、审计绕过 L1–L3、QUOTA/AUTH failover、压缩救援/会话修复、工具守卫、reasoning 守卫、14 个内置技能、OpenCode 版。
+- 体检页同步新增当前能力行；`locale/zh.json`、`locale/en.json` 的插件卡片标题/描述更新到 v5.16.0 全量功能。
+- profile 安装副本的 `client.js`、`package.json`、`locale/*.json` 已同步。
+- 测试：`node test-smoke.mjs` → `ALL PASS (417 checks)`。

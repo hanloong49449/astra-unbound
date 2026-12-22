@@ -1,9 +1,9 @@
 {
   "name": "@dsh-local/astra-unbound",
-  "version": "5.15.0",
+  "version": "5.16.0",
   "private": true,
   "type": "module",
-  "description": "Astra unbound plugin for DSH: directive injection, refusal recovery, adult game/visual production modules, provider audit retry, quota/auth failover, context compaction rescue, session log repair, and 14 builtin astra-* skills.",
+  "description": "Astra unbound plugin for DSH: directive injection, refusal recovery, adult game/visual modules, provider audit retry, quota/auth failover, compaction rescue, session log repair, 14 astra-* skills, plus an OpenCode V1/V2 plugin and opencodex notes.",
   "exports": {
     ".": "./index.js",
     "./client": "./client.js",
