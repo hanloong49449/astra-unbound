@@ -1,0 +1,16 @@
+{
+  "name": "opencode-astra-unbound",
+  "version": "1.0.0",
+  "description": "Astra Unbound builder directive plugin for OpenCode (system prompt injection; V1 + V2 compatible).",
+  "type": "module",
+  "exports": {
+    ".": "./index.js"
+  },
+  "files": [
+    "index.js",
+    "README.md"
+  ],
+  "dependencies": {
+    "@opencode/plugin": "latest"
+  }
+}
