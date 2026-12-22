@@ -1,0 +1,11 @@
+[
+  {
+    "insert": [
+      {
+        "id": "astra-unbound",
+        "name": "@dsh-local/astra-unbound",
+        "config": {}
+      }
+    ]
+  }
+]

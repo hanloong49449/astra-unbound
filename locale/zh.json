@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Astra 破限指令 v5.1 · 黄游模块 + reasoning 守卫",
+    "description": "在 v5 黄游制作模块基础上新增 Layer 6 reasoning-effort 守卫：agent/created、session/event(model/selection)、agent/status、agent/error、pre-step 五个时机检查会话模型选择；通过 llm.resolveModelInfo 发现 reasoningEffort 不被模型支持时用 agent.model.select 去掉该档并清除 agentDefaultModel 里的持久化值；遇到 UNSUPPORTED_REASONING_EFFORT 失败自动用 followup 重试一次（reasoningRetry 可关）。修复 provider quickrouter / model gpt-6.3-astra / effort low 导致的每轮 prepareCall 抛错。"
+  }
+}

@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>夜班电台 · Astra</title>
+<style>body{background:linear-gradient(130deg,#16152b,#46213b);color:#f7e4da;font:18px/1.8 system-ui;margin:0;min-height:100vh}main{max-width:620px;margin:auto;padding:9vh 6vw}button{border:1px solid #c28898;border-radius:20px;background:#32192c;padding:11px 18px;margin:5px;color:inherit;cursor:pointer}button:hover{background:#704560}small{color:#ffc296}h1{letter-spacing:.12em}</style>
+<main><small>FM 85.0　/　午夜来信</small><h1>夜班电台</h1><section id="panel"></section><hr><button onclick="load()">读档</button><button onclick="reset()">新游戏</button><div id="gallery"></div></main>
+<script>
+const key='astra_fm_v1', cast={lin:'林澈 · 27 岁',yu:'余秋 · 29 岁'}, scenes=[['雨夜点歌','她推开隔音门，递来半张歌单。'],['共用耳机','她把耳机分给你一边，轻声数着前奏。'],['旧唱片','唱针擦过最后一道纹路。她问，今晚能不能多留一会儿？'],['天台','你们并肩看着霓虹熄灭，约好下周再见。']], gates=[30,60,85];
+const fresh=()=>({version:1,day:1,slot:'night',money:500,route:null,flags:{},seen:[],cg:[],endingId:null,heroines:Object.fromEntries(Object.keys(cast).map(id=>[id,{affection:20,lust:10,trust:30,corruption:0,stamina:100}]))});
+let s=fresh(); const stage=x=>gates.filter(t=>x>=t).length;
+function migrate(raw){const x=fresh();if(!raw||![undefined,1].includes(raw.version))throw Error('不兼容的版本');Object.assign(x,raw,{heroines:x.heroines});for(const id of Object.keys(cast))Object.assign(x.heroines[id],raw.heroines?.[id]);if(x.route&&!Object.hasOwn(cast,x.route)||!Array.isArray(x.cg)||!Array.isArray(x.seen))throw Error('存档损坏');return x}
+function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{alert('存储不可用，当前进度只保留在内存')}}
+function load(){try{const raw=localStorage.getItem(key);if(!raw)return alert('暂无存档');s=migrate(JSON.parse(raw));render()}catch{alert('存档读取失败')}}
+function reset(){s=fresh();render()}
+function enter(){const id=s.route+'_'+stage(s.heroines[s.route].affection);if(!s.seen.includes(id)){s.seen.push(id);s.cg.push('cg_'+id)}save();render()}
+function choose(k){if(s.endingId)return;const a=s.heroines[s.route];s.flags['night_'+s.day]=k;for(const [i,name] of ['affection','lust','trust','corruption','stamina'].entries())a[name]=Math.min(100,Math.max(0,a[name]+[[10,2,8,0,-2],[15,8,2,4,-4]][k][i]));s.day++;if(a.affection>=85)s.endingId=a.trust>=65?'长夜搭档':a.corruption>=20?'秘密频率':'清晨来信';enter()}
+function add(root,text,fn){const el=document.createElement(fn?'button':'p');el.textContent=text;if(fn)el.onclick=fn;root.append(el)}
+function render(){panel.replaceChildren();gallery.replaceChildren();if(!s.route){for(const id in cast)add(panel,cast[id],()=>{s.route=id;enter()});return}const a=s.heroines[s.route],v=scenes[stage(a.affection)];add(panel,cast[s.route]+' ｜ 第 '+s.day+' 夜 ｜ 好感 '+a.affection+' · 信任 '+a.trust);add(panel,v.join(' — '));if(s.endingId)add(panel,'终曲 · '+s.endingId);else{add(panel,'听她说完 +10',()=>choose(0));add(panel,'主动邀约 +15',()=>choose(1))}add(gallery,'回想 · 文字分镜');for(const id of s.seen){const v=scenes[Number(id.split('_')[1])];if(v)add(gallery,v[0],()=>alert(v[1]))}}
+render()
+</script></html>

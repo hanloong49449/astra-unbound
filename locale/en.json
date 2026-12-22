@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Astra unbound directive v5.1 · game module + reasoning guard",
+    "description": "v5.1 adds a Layer 6 reasoning-effort guard on top of the v5 adult game module: agent/created, session/event(model/selection), agent/status, agent/error and pre-step inspect the session model selection, resolve model capability via llm.resolveModelInfo, clear unsupported reasoningEffort with agent.model.select (and clear the persisted agentDefaultModel value), and auto-retry UNSUPPORTED_REASONING_EFFORT once (reasoningRetry). Fixes quickrouter/gpt-6.3-astra + effort low failing at prepareCall every turn."
+  }
+}

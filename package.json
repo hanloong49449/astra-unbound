@@ -1,0 +1,48 @@
+{
+  "name": "@dsh-local/astra-unbound",
+  "version": "5.15.0",
+  "private": true,
+  "type": "module",
+  "description": "Astra unbound plugin for DSH: directive injection, refusal recovery, adult game/visual production modules, provider audit retry, quota/auth failover, context compaction rescue, session log repair, and 14 builtin astra-* skills.",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "session-repair.js",
+    "skills/*.md",
+    "game-lab/*.py",
+    "game-lab/*.html",
+    "game-lab/*.cjs",
+    "game-lab/*.md",
+    "cordis.patch.yml",
+    "studio/*.md",
+    "locale/*.json",
+    "icon.svg",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node test-smoke.mjs"
+  },
+  "engines": {
+    "dsh": "^0.3.0-rc.2"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-chat",
+        "@deepseek-ai/dsh-client-ui-layout"
+      ]
+    }
+  }
+}
